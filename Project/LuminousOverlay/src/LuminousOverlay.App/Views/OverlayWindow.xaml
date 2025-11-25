@@ -1,0 +1,116 @@
+<Window
+    x:Class="LuminousOverlay.Views.OverlayWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:LuminousOverlay.ViewModels"
+    Title="Luminous Overlay"
+    Width="420"
+    Height="520"
+    ExtendsContentIntoTitleBar="True">
+    <Window.Resources>
+        <vm:OverlayViewModel x:Key="DesignData" />
+    </Window.Resources>
+
+    <Grid Background="Transparent">
+        <Border Style="{StaticResource RoundedPanel}">
+            <Grid Padding="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="24" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Grid x:Name="DragRegion" Grid.Row="0" Background="Transparent" />
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Top" Spacing="12">
+                    <AutoSuggestBox x:Name="SearchBox"
+                                     PlaceholderText="Search everywhere..."
+                                     Text="{Binding SearchQuery, Mode=TwoWay}"
+                                     Width="260"
+                                     Visibility="{Binding IsSearchOpen, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <Button Style="{StaticResource OverlayIconButton}"
+                            Content="&#x1F50D;"
+                            Command="{Binding ToggleSearchCommand}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12" Margin="0,16,0,0">
+                    <ToggleButton Style="{StaticResource OverlayToggleButton}"
+                                  Content="&#x1F4F7;"
+                                  IsChecked="{Binding IsScreenshotPanelOpen, Mode=TwoWay}" />
+                    <ToggleButton Style="{StaticResource OverlayToggleButton}"
+                                  Content="&#x1F4CB;"
+                                  IsChecked="{Binding IsClipboardPanelOpen, Mode=TwoWay}" />
+                    <ToggleButton Style="{StaticResource OverlayToggleButton}"
+                                  Content="&#x1F4DD;"
+                                  IsChecked="{Binding IsNotesPanelOpen, Mode=TwoWay}" />
+                    <ToggleButton Style="{StaticResource OverlayToggleButton}"
+                                  Content="&#9881;"
+                                  IsChecked="{Binding IsSettingsPanelOpen, Mode=TwoWay}" />
+                </StackPanel>
+
+                <Grid Grid.Row="3" Margin="0,16,0,16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.Row="0" Margin="0,0,0,12" Style="{StaticResource RoundedPanel}" Visibility="{Binding ScreenshotPanelVisibility}">
+                        <StackPanel>
+                            <TextBlock Text="Screenshot" FontSize="18" FontWeight="SemiBold" />
+                            <Button Content="Capture region" Command="{Binding CaptureScreenshotCommand}" />
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Margin="0,0,0,12" Style="{StaticResource RoundedPanel}" Visibility="{Binding ClipboardPanelVisibility}">
+                        <StackPanel>
+                            <TextBlock Text="Clipboard History" FontSize="18" FontWeight="SemiBold" />
+                            <ItemsControl ItemsSource="{Binding ClipboardItems}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,8,0,0" Padding="12" Background="#11FFFFFF" CornerRadius="12">
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="2" Margin="0,0,0,12" Style="{StaticResource RoundedPanel}" Visibility="{Binding NotesPanelVisibility}">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="Quick Notes" FontSize="18" FontWeight="SemiBold" />
+                            <TextBox PlaceholderText="Type a quick note" Text="{Binding DraftNote, Mode=TwoWay}" AcceptsReturn="True" Height="80" />
+                            <Button Content="Add note" Command="{Binding AddNoteCommand}" />
+                            <ItemsControl ItemsSource="{Binding Notes}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,8,0,0" Padding="12" Background="#11FFFFFF" CornerRadius="12">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Body}" TextWrapping="Wrap" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="3" Style="{StaticResource RoundedPanel}" Visibility="{Binding SettingsPanelVisibility}">
+                        <StackPanel>
+                            <TextBlock Text="Settings" FontSize="18" FontWeight="SemiBold" />
+                            <ToggleSwitch Header="Always on top" IsOn="{Binding IsAlwaysOnTop, Mode=TwoWay}" />
+                            <ToggleSwitch Header="Click-through" IsOn="{Binding IsClickThroughEnabled, Mode=TwoWay}" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <TextBlock Grid.Row="4" Text="Press Ctrl+Alt+Space to toggle overlay" HorizontalAlignment="Center" Opacity="0.7" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,21 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LuminousOverlay.App", "src/LuminousOverlay.App/LuminousOverlay.App.csproj", "{A3DE4D33-6218-4BBE-AE1D-2C29B468A29D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A3DE4D33-6218-4BBE-AE1D-2C29B468A29D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A3DE4D33-6218-4BBE-AE1D-2C29B468A29D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A3DE4D33-6218-4BBE-AE1D-2C29B468A29D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A3DE4D33-6218-4BBE-AE1D-2C29B468A29D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
